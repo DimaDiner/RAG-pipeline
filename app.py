@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 import streamlit as st
 import logging
 import time
@@ -16,12 +17,15 @@ from langchain_core.documents import Document
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 # Настройки
-VECTORSTORE_PATH = "./chroma_db_store"
-DIALOGUE_VECTORSTORE_PATH = "./dialogue_chroma_store"
-EMBEDDING_MODEL_NAME = "text-multilingual-embedding-002"
-LLM_MODEL_NAME = "gemini-2.5-pro"
-GCP_PROJECT_ID = "lera-458604"
-SERVICE_ACCOUNT_KEY_PATH = 'D:/assistant/lera-458604-e5f4bd26daed.json'
+load_dotenv()  # load variables from .env if present
+
+# Конфигурация (читаем из env с откатом на текущие значения)
+VECTORSTORE_PATH = os.getenv("VECTORSTORE_PATH", "./chroma_db_store")
+DIALOGUE_VECTORSTORE_PATH = os.getenv("DIALOGUE_VECTORSTORE_PATH", "./dialogue_chroma_store")
+EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "text-multilingual-embedding-002")
+LLM_MODEL_NAME = os.getenv("LLM_MODEL_NAME", "gemini-2.5-pro")
+GCP_PROJECT_ID = os.getenv("GCP_PROJECT_ID", "lera-458604")
+SERVICE_ACCOUNT_KEY_PATH = os.getenv("SERVICE_ACCOUNT_KEY_PATH", 'D:/assistant/lera-458604-e5f4bd26daed.json')
 
 # Аутентификация
 if not os.path.exists(SERVICE_ACCOUNT_KEY_PATH):

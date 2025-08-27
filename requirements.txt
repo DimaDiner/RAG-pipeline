@@ -1,0 +1,9 @@
+streamlit
+google-auth
+google-auth-oauthlib
+langchain
+langchain-google-vertexai
+langchain-community
+langchain-core
+chromadb
+python-dotenv
