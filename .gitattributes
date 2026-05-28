@@ -1,0 +1,3 @@
+# Chroma vector store binaries — do not normalize line endings
+chroma_db_store/** -text
+dialogue_chroma_store/** -text

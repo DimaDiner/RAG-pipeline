@@ -19,15 +19,18 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 # Настройки
 load_dotenv()  # load variables from .env if present
 
-# Конфигурация (читаем из env с откатом на текущие значения)
+# Конфигурация из переменных окружения (см. .env.example)
 VECTORSTORE_PATH = os.getenv("VECTORSTORE_PATH", "./chroma_db_store")
 DIALOGUE_VECTORSTORE_PATH = os.getenv("DIALOGUE_VECTORSTORE_PATH", "./dialogue_chroma_store")
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "text-multilingual-embedding-002")
 LLM_MODEL_NAME = os.getenv("LLM_MODEL_NAME", "gemini-2.5-pro")
-GCP_PROJECT_ID = os.getenv("GCP_PROJECT_ID", "lera-458604")
-SERVICE_ACCOUNT_KEY_PATH = os.getenv("SERVICE_ACCOUNT_KEY_PATH", 'D:/assistant/lera-458604-e5f4bd26daed.json')
+GCP_PROJECT_ID = os.getenv("GCP_PROJECT_ID")
+SERVICE_ACCOUNT_KEY_PATH = os.getenv("SERVICE_ACCOUNT_KEY_PATH")
 
 # Аутентификация
+if not GCP_PROJECT_ID or not SERVICE_ACCOUNT_KEY_PATH:
+    st.error("Укажите GCP_PROJECT_ID и SERVICE_ACCOUNT_KEY_PATH в файле .env (см. .env.example).")
+    st.stop()
 if not os.path.exists(SERVICE_ACCOUNT_KEY_PATH):
     st.error(f"Файл ключа не найден: {SERVICE_ACCOUNT_KEY_PATH}")
     st.stop()

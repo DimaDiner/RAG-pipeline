@@ -86,18 +86,28 @@ celerybeat-schedule
 
 # Environments
 .env
-.env.*
+.env.local
+.env.*.local
+!.env.example
 
 # Secrets / service account keys
+credentials/
 *.json
-# If you keep credentials in a specific file name, list it explicitly
-# D:/assistant/lera-458604-e5f4bd26daed.json
-# D:/assistant/system-analyst-1a14e5c0b751.json
 
-# Databases / vector stores
-chroma_db_store/
-dialogue_chroma_store/
+# Local data (use AI_Context_Data/example for demo)
+AI_Context_Data/*
+!AI_Context_Data/example/
+!AI_Context_Data/example/**
+
+# Backup copies
+Резерв/
+
+# Databases / vector stores (chroma_db_store/ и dialogue_chroma_store/ включены в репозиторий)
 *.sqlite3
+!chroma_db_store/
+!chroma_db_store/**
+!dialogue_chroma_store/
+!dialogue_chroma_store/**
 
 # Logs and runtime
 processed_files.log
